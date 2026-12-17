@@ -67,5 +67,22 @@ public class RecipeRepository {
     }
     return recipes.remove(recipe);
     }
+    public List<Recipe> find(String keyword, String tag, Integer maxTime) {
+    List<Recipe> result = new ArrayList<>();
+    for (Recipe recipe : recipes) {
+        if (keyword != null &&
+                !recipe.getTitle().toLowerCase().contains(keyword.toLowerCase())) {
+            continue;
+        }
+        if (tag != null && !recipe.getTags().contains(tag)) {
+            continue;
+        }
+        if (maxTime != null && recipe.getDuration() > maxTime) {
+            continue;
+        }
+        result.add(recipe);
+    }
+    return result;
+    }
 }
 
