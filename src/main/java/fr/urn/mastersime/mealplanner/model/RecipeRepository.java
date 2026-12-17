@@ -43,4 +43,29 @@ public class RecipeRepository {
         }
         return null;
     }
+    public Recipe add(Recipe recipe) {
+    recipe.setId(nextId);
+    nextId++;
+    recipes.add(recipe);
+    return recipe;
+    }
+    public Recipe update(int id, Recipe recipe) {
+    Recipe existing = findById(id);
+    if (existing == null) {
+        return null;
+    }
+    recipe.setId(id);
+    int index = recipes.indexOf(existing);
+    recipes.set(index, recipe);
+
+    return recipe;
+    }
+    public boolean delete(int id) {
+    Recipe recipe = findById(id);
+    if (recipe == null) {
+        return false;
+    }
+    return recipes.remove(recipe);
+    }
 }
+
