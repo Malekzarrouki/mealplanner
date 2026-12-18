@@ -8,6 +8,9 @@ import jakarta.json.bind.JsonbBuilder;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.HashSet;
 
 @ApplicationScoped
 public class RecipeRepository {
@@ -164,6 +167,24 @@ public class RecipeRepository {
         }
     }
     return null;
+    }
+    public List<Map<String, Object>> findTags() {
+    Map<String, Integer> counts = new TreeMap<>();
+    for (Recipe recipe : recipes) {
+        for (String tag : new HashSet<>(recipe.getTags())) {
+            if (tag != null && !tag.isBlank()) {
+                counts.put(tag, counts.getOrDefault(tag, 0) + 1);
+            }
+        }
+    }
+    List<Map<String, Object>> tags = new ArrayList<>();
+    for (String tag : counts.keySet()) {
+        tags.add(Map.of(
+                "tag", tag,
+                "count", counts.get(tag)
+        ));
+    }
+    return tags;
     }
 }
 
