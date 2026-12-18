@@ -314,3 +314,65 @@ textarea {
         width: 100%;
     }
 }
+
+#week {
+    color: #93c5fd;
+    font-size: 18px;
+}
+
+.menu-container {
+    overflow-x: auto;
+    border: 1px solid #34465c;
+    border-radius: 14px;
+    background-color: #1b2a3d;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.menu-table th,
+.menu-table td {
+    padding: 18px;
+    border-bottom: 1px solid #34465c;
+    text-align: left;
+}
+
+.menu-table thead th {
+    background-color: #24384d;
+    color: #93c5fd;
+}
+
+.menu-table tbody th {
+    color: #dbeafe;
+}
+
+.menu-table tbody tr:hover {
+    background-color: #223449;
+}
+
+.menu-table select {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.menu-table input {
+    width: 80px;
+}
+
+.menu-table span {
+    color: #b6c8dc;
+    font-size: 14px;
+}
+
+#clearMenu {
+    background-color: #9f354b;
+    color: white;
+}
+
+#clearMenu:hover {
+    background-color: #be4961;
+}

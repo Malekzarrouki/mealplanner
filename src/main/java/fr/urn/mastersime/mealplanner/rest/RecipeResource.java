@@ -1,6 +1,7 @@
 package fr.urn.mastersime.mealplanner.rest;
 
 
+import fr.urn.mastersime.mealplanner.model.MenuRepository;
 import fr.urn.mastersime.mealplanner.model.Recipe;
 import fr.urn.mastersime.mealplanner.model.RecipeRepository;
 import jakarta.inject.Inject;
@@ -21,13 +22,16 @@ import jakarta.ws.rs.FormParam;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.UriInfo;
 import java.net.URI;
-
+import fr.urn.mastersime.mealplanner.model.MealSlot;
 
 @Path("/recipes")
 public class RecipeResource {
 
     @Inject
     private RecipeRepository repository;
+
+    @Inject
+    private MenuRepository menuRepository;
 
     @GET
     @Produces(MediaType.APPLICATION_JSON)
@@ -147,7 +151,7 @@ public class RecipeResource {
         Recipe updated = repository.update(id, recipe);
         return Response.ok(updated).build();
     }
-    
+
     @PATCH
     @Path("/{id}")
     @Consumes(MediaType.APPLICATION_JSON)
@@ -194,9 +198,18 @@ public class RecipeResource {
     @Path("/{id}")
     @Produces(MediaType.APPLICATION_JSON)
     public Response deleteRecipe(@PathParam("id") int id) {
-        if (!repository.delete(id)) {
+        if (repository.findById(id) == null) {
             return error(404, "Recipe " + id + " not found");
         }
+        MealSlot slot = menuRepository.findByRecipe(id);
+        if (slot != null) {
+            return error(409,
+                    "Recipe " + id
+                    + " is used in this week's menu ("
+                    + slot.getDay() + ", "
+                    + slot.getMeal() + ")");
+        }
+        repository.delete(id);
         return Response.noContent().build();
     }
 
