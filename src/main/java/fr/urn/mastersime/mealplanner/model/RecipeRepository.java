@@ -128,5 +128,42 @@ public class RecipeRepository {
     recipe.setIngredients(ingredients);
     return recipe;
     }
+    public String validate(Recipe recipe) {
+    if (recipe == null) {
+        return "Recipe is required";
+    }
+    if (recipe.getTitle() == null || recipe.getTitle().isBlank()) {
+        return "Title is required";
+    }
+    if (recipe.getDuration() <= 0) {
+        return "Duration must be positive";
+    }
+    if (recipe.getServings() <= 0) {
+        return "Servings must be positive";
+    }
+    if (recipe.getRating() < 1 || recipe.getRating() > 5) {
+        return "Rating must be between 1 and 5";
+    }
+    if (recipe.getTags() == null) {
+        return "Tags are required";
+    }
+    if (recipe.getSteps() == null) {
+        return "Steps are required";
+    }
+    if (recipe.getIngredients() == null) {
+        return "Ingredients are required";
+    }
+    for (Ingredient ingredient : recipe.getIngredients()) {
+        if (ingredient == null ||
+                ingredient.getName() == null ||
+                ingredient.getName().isBlank()) {
+            return "Ingredient name is required";
+        }
+        if (ingredient.getQuantity() <= 0) {
+            return "Ingredient quantity must be positive";
+        }
+    }
+    return null;
+    }
 }
 
