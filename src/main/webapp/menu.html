@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner - Weekly menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">MealPlanner</a>
+        <a href="edit.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Weekly menu</h1>
+    <p id="week"></p>
+    <div class="menu-container">
+        <table class="menu-table">
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Lunch</th>
+                    <th>Dinner</th>
+                </tr>
+            </thead>
+            <tbody id="menuSlots"></tbody>
+        </table>
+    </div>
+    <p>
+        <button id="clearMenu">Clear weekly menu</button>
+    </p>
+    <p id="error" class="error"></p>
+</main>
+<script src="menu.js"></script>
+
+</body>
+</html>

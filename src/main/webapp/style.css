@@ -1,0 +1,378 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0b1320, #182636);
+    background-attachment: fixed;
+    color: #e2e8f0;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #111c2c;
+    border-bottom: 1px solid #334155;
+    padding: 22px 40px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+nav a {
+    color: #b6c8dc;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+nav a:first-child {
+    color: #dbeafe;
+    font-size: 24px;
+    font-weight: bold;
+    margin-right: auto;
+}
+
+nav a:hover {
+    color: #7dd3fc;
+}
+
+main {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+h1 {
+    color: #f1f5f9;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #dbeafe;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: #7dd3fc;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #bae6fd;
+}
+
+form {
+    margin-bottom: 25px;
+}
+
+#filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background-color: #172436;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+input, select, textarea, button {
+    font: inherit;
+    padding: 12px 16px;
+    margin: 4px;
+    border-radius: 8px;
+}
+
+input, select, textarea {
+    background-color: #0f1929;
+    color: #e2e8f0;
+    border: 1px solid #40536a;
+    max-width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #7dd3fc;
+    border-color: #7dd3fc;
+}
+
+button {
+    background-color: #7dd3fc;
+    color: #0b1320;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #bae6fd;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background-color: #1b2a3d;
+    border: 1px solid #34465c;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #7dd3fc;
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 21px;
+}
+
+.card h2 a {
+    color: #e0f2fe;
+}
+
+.card h2 a:hover {
+    color: #7dd3fc;
+}
+
+.card p {
+    color: #b6c8dc;
+    font-size: 14px;
+}
+
+.card .tags {
+    background-color: #24384d;
+    color: #93c5fd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.card > div:last-child {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.star,
+.favorite {
+    background: transparent;
+    border: none;
+    padding: 3px;
+    margin: 2px;
+    font-size: 25px;
+}
+
+.star {
+    color: #fbbf24;
+}
+
+.favorite {
+    color: #fb7185;
+    margin-left: 15px;
+}
+
+.star:hover,
+.favorite:hover {
+    background-color: #304359;
+}
+
+#recipeForm,
+#quickCreation {
+    background-color: #1b2a3d;
+    border: 1px solid #34465c;
+    border-radius: 14px;
+    padding: 25px;
+}
+
+#recipeForm label {
+    color: #b6c8dc;
+    font-weight: bold;
+}
+
+#recipeForm p label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+#recipeForm input[type="text"],
+#recipeForm textarea {
+    width: 100%;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.ingredient {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.ingredient input {
+    flex: 1;
+    min-width: 100px;
+}
+
+.ingredient button {
+    background-color: #7f3549;
+    color: white;
+}
+
+#servingsForm {
+    padding: 15px;
+    background-color: #1b2a3d;
+    border-radius: 10px;
+}
+
+#servingsForm input {
+    width: 100px;
+}
+
+#ingredients,
+#steps {
+    line-height: 2;
+}
+
+#editLink {
+    display: inline-block;
+    background-color: #7dd3fc;
+    color: #0b1320;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+#deleteButton {
+    background-color: #9f354b;
+    color: white;
+}
+
+#deleteButton:hover {
+    background-color: #be4961;
+}
+
+.error {
+    color: #fda4af;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 15px;
+    }
+
+    #recipes {
+        grid-template-columns: 1fr;
+    }
+
+    #filters input,
+    #filters select,
+    #filters button {
+        width: 100%;
+    }
+}
+
+#week {
+    color: #93c5fd;
+    font-size: 18px;
+}
+
+.menu-container {
+    overflow-x: auto;
+    border: 1px solid #34465c;
+    border-radius: 14px;
+    background-color: #1b2a3d;
+}
+
+.menu-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.menu-table th,
+.menu-table td {
+    padding: 18px;
+    border-bottom: 1px solid #34465c;
+    text-align: left;
+}
+
+.menu-table thead th {
+    background-color: #24384d;
+    color: #93c5fd;
+}
+
+.menu-table tbody th {
+    color: #dbeafe;
+}
+
+.menu-table tbody tr:hover {
+    background-color: #223449;
+}
+
+.menu-table select {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.menu-table input {
+    width: 80px;
+}
+
+.menu-table span {
+    color: #b6c8dc;
+    font-size: 14px;
+}
+
+#clearMenu {
+    background-color: #9f354b;
+    color: white;
+}
+
+#clearMenu:hover {
+    background-color: #be4961;
+}

@@ -1,10 +1,36 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>MealPlanner</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>MealPlanner</h1>
+
+<header>
+    <nav>
+        <a href="index.html">MealPlanner</a>
+        <a href="edit.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+</header>
+
+<main>
+    <h1>Recipe catalogue</h1>
+    <form id="filters">
+        <input type="search" id="keyword" placeholder="Search recipe">
+        <select id="tag">
+            <option value="">All tags</option>
+        </select>
+        <input type="number" id="maxTime"
+               min="1" placeholder="Max time (min)">
+        <button type="submit">Search</button>
+    </form>
+
+    <p id="error" class="error"></p>
+    <div id="recipes"></div>
+</main>
+<script src="index.js"></script>
 </body>
 </html>
