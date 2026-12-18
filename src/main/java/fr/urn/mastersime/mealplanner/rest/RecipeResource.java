@@ -23,14 +23,14 @@ import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.UriInfo;
 import java.net.URI;
 import fr.urn.mastersime.mealplanner.model.MealSlot;
-import fr.urn.mastersime.mealplanner.model.MenuRepository;
-
 
 @Path("/recipes")
 public class RecipeResource {
 
     @Inject
     private RecipeRepository repository;
+
+    @Inject
     private MenuRepository menuRepository;
 
     @GET
