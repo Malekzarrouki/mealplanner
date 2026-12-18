@@ -2,7 +2,9 @@ package fr.urn.mastersime.mealplanner.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.xml.bind.annotation.XmlRootElement;
 
+@XmlRootElement
 public class Recipe {
 
     private int id;
