@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner-Recipe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html">MealPlanner</a>
+        <a href="edit.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+</header>
+
+<main>
+    <a href="index.html">Back to recipes</a>
+
+    <h1 id="title"></h1>
+
+    <p id="description"></p>
+    <p id="duration"></p>
+    <p id="tags"></p>
+    <p id="rating"></p>
+
+    <form id="servingsForm">
+        <label for="servings">Servings:</label>
+        <input type="number" id="servings" min="1" required>
+        <button type="submit">Update quantities</button>
+    </form>
+
+    <h2>Ingredients</h2>
+    <ul id="ingredients"></ul>
+
+    <h2>Preparation</h2>
+    <ol id="steps"></ol>
+
+    <a id="editLink">Edit recipe</a>
+    <button id="deleteButton">Delete recipe</button>
+
+    <p id="error" class="error"></p>
+</main>
+
+<script src="recipe.js"></script>
+
+</body>
+</html>
