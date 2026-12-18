@@ -97,5 +97,36 @@ public class RecipeRepository {
     }
     return recipe;
     }
+    public Recipe findByServings(int id, int servings) {
+    Recipe original = findById(id);
+    if (original == null) {
+        return null;
+    }
+    Recipe recipe = new Recipe();
+
+    recipe.setId(original.getId());
+    recipe.setTitle(original.getTitle());
+    recipe.setDescription(original.getDescription());
+    recipe.setDuration(original.getDuration());
+    recipe.setServings(servings);
+    recipe.setTags(new ArrayList<>(original.getTags()));
+    recipe.setRating(original.getRating());
+    recipe.setFavorite(original.isFavorite());
+    recipe.setSteps(new ArrayList<>(original.getSteps()));
+
+    List<Ingredient> ingredients = new ArrayList<>();
+    double ratio = (double) servings / original.getServings();
+    for (Ingredient ingredient : original.getIngredients()) {
+        Ingredient adjusted = new Ingredient(
+                ingredient.getName(),
+                ingredient.getQuantity() * ratio,
+                ingredient.getUnit(),
+                ingredient.getCategory()
+        );
+        ingredients.add(adjusted);
+    }
+    recipe.setIngredients(ingredients);
+    return recipe;
+    }
 }
 
