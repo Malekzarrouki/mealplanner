@@ -1,0 +1,92 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f5;
+    color: #333;
+}
+
+header {
+    background-color: #35654d;
+    padding: 20px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+main {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+form {
+    margin-bottom: 25px;
+}
+
+input, select, textarea, button {
+    font: inherit;
+    padding: 10px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    background-color: #35654d;
+    color: white;
+    cursor: pointer;
+}
+
+#recipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.card h2 a {
+    color: #35654d;
+    text-decoration: none;
+}
+
+.tags {
+    color: #666;
+}
+
+.star, .favorite {
+    background: transparent;
+    border: none;
+    padding: 2px;
+    margin: 2px;
+    font-size: 24px;
+}
+
+.star {
+    color: #d69e20;
+}
+
+.favorite {
+    color: #c0392b;
+}
+
+.error {
+    color: #b22222;
+}
