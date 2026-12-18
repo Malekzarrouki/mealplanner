@@ -84,5 +84,18 @@ public class RecipeRepository {
     }
     return result;
     }
+    public Recipe patch(int id, Integer rating, Boolean favorite) {
+    Recipe recipe = findById(id);
+    if (recipe == null) {
+        return null;
+    }
+    if (rating != null) {
+        recipe.setRating(rating);
+    }
+    if (favorite != null) {
+        recipe.setFavorite(favorite);
+    }
+    return recipe;
+    }
 }
 
